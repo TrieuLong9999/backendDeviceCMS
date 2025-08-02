@@ -27,13 +27,13 @@ public class DeviceService {
         License license = licenseRepository.findByLicenseKey(deviceDto.getLicenseKey())
                 .orElseThrow(() -> new RuntimeException("License not found with key: " + deviceDto.getLicenseKey()));
 
-        if (!license.isActive()) {
-            throw new RuntimeException("License is not active");
-        }
+//        if (!license.isActive()) {
+//            throw new RuntimeException("License is not active");
+//        }
 
-        if (!license.canAddDevice()) {
-            throw new RuntimeException("License has reached maximum device limit");
-        }
+//        if (!license.canAddDevice()) {
+//            throw new RuntimeException("License has reached maximum device limit");
+//        }
 
         if (deviceRepository.existsByLicenseLicenseKeyAndDeviceName(deviceDto.getLicenseKey(), deviceDto.getDeviceName())) {
             throw new RuntimeException("Device with name " + deviceDto.getDeviceName() + " already exists for this license");

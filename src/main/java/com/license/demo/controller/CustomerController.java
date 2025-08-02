@@ -27,7 +27,12 @@ public class CustomerController {
             return ResponseEntity.badRequest().build();
         }
     }
+    @GetMapping("online")
+    public ResponseEntity<?> checkOnline(){
+        CustomerDto fakeData = new CustomerDto();
 
+        return ResponseEntity.ok(fakeData);
+    }
     @PutMapping("/{customerId}")
     public ResponseEntity<CustomerDto> updateCustomer(@PathVariable String customerId,
                                                       @Valid @RequestBody CustomerDto customerDto) {

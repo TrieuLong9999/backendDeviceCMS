@@ -107,10 +107,10 @@ public class DeviceController {
         }
     }
 
-    @DeleteMapping("/license/{licenseKey}/all")
-    public ResponseEntity<Void> removeAllDevicesByLicense(@PathVariable String licenseKey) {
+    @PostMapping("/license/all")
+    public ResponseEntity<Void> removeAllDevicesByLicense(@RequestBody DeviceDto licenseKey) {
         try {
-            deviceService.removeAllDevicesByLicense(licenseKey);
+            deviceService.removeAllDevicesByLicense(licenseKey.getLicenseKey());
             return ResponseEntity.noContent().build();
         } catch (Exception e) {
             return ResponseEntity.notFound().build();
@@ -149,10 +149,9 @@ public class DeviceController {
         return ResponseEntity.ok(count);
     }
 
-    @GetMapping("/license/{licenseKey}/name/{deviceName}/exists")
-    public ResponseEntity<Boolean> deviceExists(@PathVariable String licenseKey,
-                                                @PathVariable String deviceName) {
-        boolean exists = deviceService.deviceExists(licenseKey, deviceName);
+    @GetMapping("/license/name/{deviceName}/exists")
+    public ResponseEntity<Boolean> deviceExists(@PathVariable String deviceName, @RequestBody DeviceDto deviceDto) {
+        boolean exists = deviceService.deviceExists(deviceDto.getLicenseKey(), deviceName);
         return ResponseEntity.ok(exists);
     }
 
